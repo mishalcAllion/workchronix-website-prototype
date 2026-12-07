@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, copyFileSync, rmSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { home, modulesIndex, modulePage, signIn, demo, MODULES } from './src/site.mjs';
+import { home, modulesIndex, modulePage, signIn, demo, aiPage, accessPage, MODULES } from './src/site.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, 'docs');
@@ -16,6 +16,8 @@ const write = (path, html) => writeFileSync(join(out, path), html);
 write('index.html', home());
 write('sign-in.html', signIn());
 write('demo.html', demo());
+write('ai.html', aiPage());
+write('access.html', accessPage());
 write('modules/index.html', modulesIndex());
 for (const m of MODULES) write(`modules/${m.slug}.html`, modulePage(m));
 
@@ -36,4 +38,4 @@ fav('apple-touch-icon.png');
 writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 writeFileSync(join(out, '.nojekyll'), '');
 
-console.log(`Built ${4 + MODULES.length} pages into docs/`);
+console.log(`Built ${6 + MODULES.length} pages into docs/`);

@@ -56,11 +56,12 @@ function header(r) {
       <ul class="nav__list">
         <li class="nav__item--mega">
           <button class="nav__link nav__btn" type="button" aria-expanded="false" aria-controls="mega">Modules ${icon('chevron')}</button>
-          <div class="mega" id="mega" hidden>${groups}<a class="mega__all" href="${r}modules/index.html">See all modules ${icon('arrow')}</a></div>
+          <div class="mega" id="mega" hidden>${groups}<div class="mega__foot"><a href="${r}modules/index.html">See all modules ${icon('arrow')}</a><a href="${r}ai.html">AI and integrations</a><a href="${r}access.html">Access and security</a></div></div>
         </li>
         <li><a class="nav__link" href="${r}index.html#week">How it works</a></li>
         <li><a class="nav__link" href="${r}index.html#roles">Who it is for</a></li>
-        <li><a class="nav__link" href="${r}index.html#trust">Security</a></li>
+        <li><a class="nav__link" href="${r}ai.html">AI</a></li>
+        <li><a class="nav__link" href="${r}access.html">Access</a></li>
       </ul>
     </nav>
     <div class="hdr__cta">
@@ -73,7 +74,7 @@ function header(r) {
     <div class="wrap">
       ${drawerGroups}
       <div class="drawer__links">
-        <a href="${r}index.html#week">How it works</a><a href="${r}index.html#roles">Who it is for</a><a href="${r}index.html#trust">Security</a><a href="${r}sign-in.html">Sign in</a>
+        <a href="${r}index.html#week">How it works</a><a href="${r}index.html#roles">Who it is for</a><a href="${r}ai.html">AI and integrations</a><a href="${r}access.html">Access and security</a><a href="${r}sign-in.html">Sign in</a>
       </div>
       <a class="btn btn--hi drawer__cta" href="${r}demo.html">Book a demo</a>
     </div>
@@ -92,6 +93,10 @@ function footer(r) {
     <nav class="ftr__nav" aria-label="Modules">
       <p class="ftr__h">Modules</p>
       <ul>${MODULES.map((m) => `<li><a href="${modHref(r, m)}">${m.name}</a>${m.status === 'soon' ? ' <span class="soon soon--dark">Soon</span>' : ''}</li>`).join('')}</ul>
+    </nav>
+    <nav class="ftr__nav" aria-label="Platform">
+      <p class="ftr__h">Platform</p>
+      <ul><li><a href="${r}ai.html">AI and integrations</a></li><li><a href="${r}access.html">Access and security</a></li></ul>
     </nav>
     <nav class="ftr__nav" aria-label="Get started">
       <p class="ftr__h">Get started</p>
@@ -232,33 +237,36 @@ export function home() {
   </div>
 </section>
 
-<section class="sec" aria-labelledby="ai-h">
+<section class="sec" id="ai" aria-labelledby="ai-h">
   <div class="wrap split split--media">
-    <div class="split__media">${V.chat()}</div>
+    <div class="split__media">${V.mcp()}</div>
     <div>
-      <h2 class="sec__h" id="ai-h">Ask instead of clicking</h2>
-      <p class="sec__p">Log hours and ask about your week in plain English, in the app or in a Slack direct message. In Mini HR, the assistant answers everyday HR questions.</p>
+      <h2 class="sec__h" id="ai-h">AI that follows your permissions</h2>
+      <p class="sec__p">Use WorkChronix from the AI assistant you already use, or ask the one built into the app. It acts as you, so it can only see and do what you can.</p>
       <ul class="facts">
-        <li>${icon('chat')}<span>In TimeSync and Mini HR today</span></li>
-        <li>${icon('plug')}<span>Connect Claude or another AI assistant to your own account, with your own permissions</span></li>
-        <li>${icon('shield')}<span>The assistant only sees what you are allowed to see</span></li>
+        <li>${icon('plug')}<span>Connect Claude and other assistants that support MCP, each person with their own login</span></li>
+        <li>${icon('chat')}<span>An assistant inside TimeSync and Mini HR, and in Slack direct messages</span></li>
+        <li>${icon('check')}<span>Log hours, review your team's timesheets and pull reports by asking</span></li>
       </ul>
+      <a class="link-arrow" href="ai.html">See AI and integrations ${icon('arrow')}</a>
     </div>
   </div>
 </section>
 
-<section class="sec sec--tint" id="trust" aria-labelledby="trust-h">
-  <div class="wrap">
-    <div class="sec__intro">
-      <h2 class="sec__h" id="trust-h">Careful with people data</h2>
-      <p class="sec__p">Personal details, hours and approvals deserve care, and a clear record of who did what.</p>
+<section class="sec sec--tint" id="access" aria-labelledby="access-h">
+  <div class="wrap split">
+    <div>
+      <h2 class="sec__h" id="access-h">Access you control</h2>
+      <p class="sec__p">Decide who can see and do what, with roles, groups and permissions that match how your company works.</p>
+      <ul class="ledger">
+        <li>${icon('id')}<span><b>Your own roles.</b> Start from the built-in roles, or create one like Project lead with exactly what it needs.</span></li>
+        <li>${icon('users')}<span><b>Groups.</b> Give a whole team the same access in one step.</span></li>
+        <li>${icon('eye')}<span><b>Effective access.</b> See everything a person can do, and which role or group gave it to them.</span></li>
+        <li>${icon('receipt')}<span><b>Limits.</b> Cap how much someone can approve on an expense claim.</span></li>
+      </ul>
+      <a class="link-arrow" href="access.html">See access and security ${icon('arrow')}</a>
     </div>
-    <ul class="trust">
-      <li>${icon('key')}<div><h3>One sign-in for every module</h3><p>One account carries across every module a person can use.</p></div></li>
-      <li>${icon('shield')}<div><h3>Each person sees what their role allows</h3><p>Screens and data follow each person's role, and private HR fields stay masked.</p></div></li>
-      <li>${icon('history')}<div><h3>Who changed what, and when</h3><p>Audit history for records and approvals, from one screen.</p></div></li>
-      <li>${icon('lock')}<div><h3>Closed months stay closed</h3><p>Signed-off periods are locked until a reviewer reopens them.</p></div></li>
-    </ul>
+    <div class="split__media">${V.access()}</div>
   </div>
 </section>
 ${cta(r)}`;
@@ -350,6 +358,153 @@ export function modulePage(m) {
 </section>
 ${cta(r, isSoon ? { h: `Want ${m.name} early?`, p: 'Tell us what your IT team needs, and we will show you where it is heading.' } : {})}`;
   return page({ r, title: `${m.title} | WorkChronix`, desc: m.lead, main, bodyClass: 'pg-module' });
+}
+
+// ------------------------------------------------------------------ Platform pages (AI, Access)
+function platformHero({ title, h1, lead, vg, cta2 }) {
+  return `
+<section class="mhero" style="--hue:#5B6FD8" aria-labelledby="p-h">
+  <div class="hero__lanes" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">${title}</span></nav>
+    <div class="mhero__grid">
+      <div class="mhero__copy">
+        <h1 class="mhero__h" id="p-h">${h1}</h1>
+        <p class="hero__lead">${lead}</p>
+        <div class="btn-row"><a class="btn btn--hi" href="demo.html">Book a demo</a>${cta2}</div>
+      </div>
+      <div class="mhero__stage">${vg}</div>
+    </div>
+  </div>
+</section>`;
+}
+
+const ticks = (items) => `<ul class="ticks">${items.map((t) => `<li>${icon('check')}<span>${t}</span></li>`).join('')}</ul>`;
+
+export function aiPage() {
+  const r = '';
+  const main = `
+${platformHero({
+    title: 'AI and integrations',
+    h1: 'AI that follows your permissions',
+    lead: 'Use WorkChronix from the AI assistant you already use, or ask the one built into the app. Either way it acts as you, so it can only see and do what you can.',
+    vg: V.mcp(),
+    cta2: '<a class="btn btn--ghost" href="access.html">How access works</a>',
+  })}
+
+<section class="sec" aria-labelledby="ways-h">
+  <div class="wrap">
+    <div class="sec__intro"><h2 class="sec__h" id="ways-h">Three ways to ask</h2></div>
+    <ul class="feats">
+      <li class="feat">${icon('plug')}<div><h3>From your own AI assistant</h3><p>Connect Claude, or another assistant that supports MCP (Model Context Protocol), and sign in with your own WorkChronix account.</p></div></li>
+      <li class="feat">${icon('chat')}<div><h3>Inside the app</h3><p>The WorkChronix Assistant logs hours and finds projects in TimeSync, and answers everyday HR questions in Mini HR.</p></div></li>
+      <li class="feat">${icon('users')}<div><h3>In Slack</h3><p>Link your Slack account once, then ask about your hours in a direct message and get timesheet nudges where you already work.</p></div></li>
+      <li class="feat">${icon('key')}<div><h3>For your own tools</h3><p>Personal API keys let people connect their own tools to their own account.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--tint" aria-labelledby="can-h">
+  <div class="wrap">
+    <div class="sec__intro">
+      <h2 class="sec__h" id="can-h">What your assistant can do</h2>
+      <p class="sec__p">Through a connected assistant, today. Each request runs with the permissions of the person asking.</p>
+    </div>
+    <div class="lists2">
+      <div>
+        <h3 class="lists2__h">Everyone</h3>
+        ${ticks(['Log hours, fix entries and submit the week', 'Take back a week you submitted, while it is still waiting', 'Find your projects and their tasks', 'Check leave for the people you are allowed to see'])}
+      </div>
+      <div>
+        <h3 class="lists2__h">Supervisors and admins</h3>
+        ${ticks(['See which timesheets are waiting for review', 'Approve or reject timesheets, with a reason', 'Pull timesheet, leave and headcount reports'])}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="ai-how-h">
+  <div class="wrap">
+    <div class="sec__intro"><h2 class="sec__h" id="ai-how-h">How it works</h2></div>
+    <ol class="flow" data-reveal style="--hue:#5B6FD8">
+      <li class="flow__s"><h3>Add WorkChronix</h3><p>As a connector in your AI assistant.</p></li>
+      <li class="flow__s"><h3>Sign in as yourself</h3><p>With your own WorkChronix account.</p></li>
+      <li class="flow__s"><h3>Ask in plain English</h3><p>The assistant picks the right action.</p></li>
+      <li class="flow__s"><h3>Same rules as the screens</h3><p>Nothing more than you can do on screen.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec sec--tint" aria-labelledby="inapp-h">
+  <div class="wrap split split--media">
+    <div class="split__media">${V.chat()}</div>
+    <div>
+      <h2 class="sec__h" id="inapp-h">The assistant built into the app</h2>
+      <p class="sec__p">In TimeSync, describe your work and the assistant fills in the timesheet. In Mini HR, it answers everyday HR questions without anyone opening a ticket.</p>
+      <ul class="facts">
+        <li>${icon('history')}<span>Pick up an earlier conversation where you left off</span></li>
+        <li>${icon('shield')}<span>It cannot be talked into showing data you are not allowed to see</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+${cta(r, { h: 'See the assistant work with your data', p: 'We will connect an assistant during the demo and show it working within your team\'s permissions.' })}`;
+  return page({ r, title: 'AI and integrations | WorkChronix', desc: 'Use WorkChronix from Claude and other AI assistants with your own login and permissions, or ask the assistant built into the app.', main, bodyClass: 'pg-platform' });
+}
+
+export function accessPage() {
+  const r = '';
+  const main = `
+${platformHero({
+    title: 'Access and security',
+    h1: 'Access you control',
+    lead: 'Decide who can see and do what, with roles, groups and permissions that match how your company works. And see exactly why anyone has the access they have.',
+    vg: V.access(),
+    cta2: '<a class="btn btn--ghost" href="ai.html">AI and integrations</a>',
+  })}
+
+<section class="sec" aria-labelledby="pieces-h">
+  <div class="wrap">
+    <div class="sec__intro"><h2 class="sec__h" id="pieces-h">Four pieces, set up in Settings</h2></div>
+    <ul class="feats">
+      <li class="feat">${icon('id')}<div><h3>Roles</h3><p>Start from the built-in roles, or create your own, like Project lead, with exactly the permissions it needs.</p></div></li>
+      <li class="feat">${icon('users')}<div><h3>Groups</h3><p>Give a whole team or group the same access in one step, and change it in one place.</p></div></li>
+      <li class="feat">${icon('shield')}<div><h3>Permissions with a reach</h3><p>Each permission applies to a person's own records, their team, a project or the whole company.</p></div></li>
+      <li class="feat">${icon('eye')}<div><h3>Effective access</h3><p>See everything a person can do, and which role or group gave it to them.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--tint" aria-labelledby="safe-h">
+  <div class="wrap">
+    <div class="sec__intro"><h2 class="sec__h" id="safe-h">Safeguards built in</h2></div>
+    <ul class="trust">
+      <li>${icon('receipt')}<div><h3>Approval limits</h3><p>Cap how much someone can approve on an expense claim.</p></div></li>
+      <li>${icon('users')}<div><h3>Cover with an end date</h3><p>Hand approvals to a colleague for set dates. The cover ends on its own.</p></div></li>
+      <li>${icon('lock')}<div><h3>Private details stay private</h3><p>Personal fields such as national ID numbers are masked for everyone outside HR.</p></div></li>
+      <li>${icon('history')}<div><h3>A record of every change</h3><p>Audit history shows who changed what, and when, from one screen.</p></div></li>
+      <li>${icon('calendar')}<div><h3>Closed months stay closed</h3><p>Signed-off months are locked until a reviewer reopens them.</p></div></li>
+      <li>${icon('key')}<div><h3>Only the modules you use</h3><p>Each company has just the modules it uses switched on.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="every-h">
+  <div class="wrap">
+    <div class="sec__intro">
+      <h2 class="sec__h" id="every-h">The same rules, wherever people work</h2>
+      <p class="sec__p">Permissions are checked every time, whichever way a request comes in.</p>
+    </div>
+    <ul class="everywhere">
+      <li>${icon('chart')}On screen</li>
+      <li>${icon('key')}Personal API keys</li>
+      <li>${icon('chat')}Slack</li>
+      <li>${icon('plug')}AI assistants</li>
+    </ul>
+  </div>
+</section>
+${cta(r, { h: 'Walk through access with your own structure', p: 'Bring your teams and approval rules, and we will show how they map onto roles and groups.' })}`;
+  return page({ r, title: 'Access and security | WorkChronix', desc: 'Roles, groups and permissions you control, with effective access, approval limits and audit history.', main, bodyClass: 'pg-platform' });
 }
 
 // ------------------------------------------------------------------ Sign in

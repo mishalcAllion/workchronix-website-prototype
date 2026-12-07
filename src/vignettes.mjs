@@ -346,6 +346,84 @@ export function chat() {
   });
 }
 
+// ---------------------------------------------------------------- AI assistant connected over MCP
+export function mcp() {
+  const tool = (text, n) => `<p class="tool ts__v" data-seq="${n}">${icon('plug')}<span>WorkChronix</span>${text}</p>`;
+  return frame({
+    cls: 'vg--mcp', hue: '#374EBE', ico: 'chat', title: 'Your AI assistant', sub: 'Connected to WorkChronix as Priya Nair', me: 'PN',
+    label: 'an AI assistant connected to WorkChronix as a supervisor: it lists two timesheets waiting for review, approves them, and refuses to approve a timesheet for someone outside her teams',
+    timing: 'data-tick="750" data-gaps="3:900,4:1100,6:900,7:1100,9:900,10:1100" data-hold="3800"',
+    body: `
+    <div class="msgs msgs--tall">
+      <p class="msg msg--me" data-seq="1">Which timesheets are waiting for me?</p>
+      ${tool('Review queue', 2)}
+      <p class="msg msg--bot" data-seq="3">Two for week 49: Nadia Fernando, 40.0 h, and Kasun Perera, 38.5 h.</p>
+      <p class="msg msg--me" data-seq="4">Approve both.</p>
+      ${tool('Approve timesheets', 5)}
+      <p class="msg msg--bot" data-seq="6">Done. Both timesheets are approved.</p>
+      <p class="msg msg--me" data-seq="7">And Ravi Kumar's?</p>
+      ${tool('Review queue', 8)}
+      <p class="msg msg--bot msg--stop" data-seq="9">${icon('lock')}<span>Ravi is not in a team you review, so I can't approve his timesheet.</span></p>
+    </div>`,
+  });
+}
+
+// ---------------------------------------------------------------- Settings > Access
+export function access() {
+  const perm = (label, scope, on, extra = '') => `
+    <div class="perm">
+      <span class="perm__l">${label}</span>
+      ${on === null ? '<span class="perm__scope perm__scope--off">Off</span>' : `<span class="perm__scope ts__v" data-seq="${on}">${scope}${extra}</span>`}
+      <span class="sw${on === null ? ' sw--off' : ''}"${on === null ? '' : ` data-seq="${on}"`}><i></i></span>
+    </div>`;
+  const role = (name, tag, cls = '', n = null) => `<li class="rl ${cls}${n === null ? '' : ' ts__v'}"${n === null ? '' : ` data-seq="${n}"`}><span>${name}</span><small>${tag}</small></li>`;
+  return frame({
+    cls: 'vg--acc', hue: '#374EBE', ico: 'shield', title: 'Settings', sub: 'Access', me: 'AD',
+    label: 'an access settings screen where a custom Project lead role is created and given permissions, then the effective access view explains why Rohan Mehta can approve expense claims up to LKR 50,000',
+    timing: 'data-tick="650" data-gaps="6:900,7:700,8:1200" data-hold="3600"',
+    body: `
+    <div class="tabs-mini">
+      <span class="tm">Roles<i class="tm__u" data-seq="0" data-seq-off="7"></i></span>
+      <span class="tm">Groups</span>
+      <span class="tm">People</span>
+      <span class="tm">Effective access<i class="tm__u" data-seq="7"></i></span>
+    </div>
+    <div class="panes">
+      <div class="pane" data-seq="0" data-seq-off="7">
+        <div class="acc">
+          <ul class="rls">
+            ${role('Employee', 'Built-in')}
+            ${role('Supervisor', 'Built-in')}
+            ${role('Finance', 'Built-in')}
+            ${role('HR', 'Built-in')}
+            ${role('Project lead', 'Custom', 'rl--new', 1)}
+          </ul>
+          <div class="perms">
+            <p class="perms__h">Project lead<span class="ts__v" data-seq="6">${chip([['ok', 'Saved', 6]])}</span></p>
+            ${perm('Review timesheets', 'Project', 2)}
+            ${perm('Approve expense claims', 'Team', 3, '<b> up to LKR 50,000</b>')}
+            ${perm('Manage project budgets', 'Project', 4)}
+            ${perm('See private HR details', '', null)}
+            ${perm('Approve leave', '', null)}
+          </div>
+        </div>
+      </div>
+      <div class="pane" data-seq="7">
+        <div class="eff">
+          <div class="eff__who"><span class="av">RM</span><span><b>Rohan Mehta</b><small>Project lead, Northwind portal</small></span></div>
+          <p class="eff__q">Can approve expense claims</p>
+          <p class="eff__a ts__v" data-seq="8"><b>Yes, up to LKR 50,000</b>, for the Northwind portal team.</p>
+          <ol class="eff__path ts__v" data-seq="8">
+            <li>${icon('users')}<span>Group <b>Northwind leads</b></span></li>
+            <li>${icon('id')}<span>Role <b>Project lead</b></span></li>
+            <li>${icon('check')}<span>Permission <b>Approve expense claims</b>, team reach</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>`,
+  });
+}
+
 // ---------------------------------------------------------------- Home hero: the whole suite at work
 export function heroApp(modules) {
   const rail = modules
@@ -399,4 +477,4 @@ export function waiting() {
   </ul>`;
 }
 
-export const VIGNETTES = { timesheet, leave, expense, approvals, close, profile, project, review, hiring, helpdesk, chat };
+export const VIGNETTES = { timesheet, leave, expense, approvals, close, profile, project, review, hiring, helpdesk, chat, mcp, access };
