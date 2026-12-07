@@ -60,7 +60,7 @@ function header(r) {
         </li>
         <li><a class="nav__link" href="${r}index.html#week">How it works</a></li>
         <li><a class="nav__link" href="${r}index.html#roles">Who it is for</a></li>
-        <li><a class="nav__link" href="${r}ai.html">AI</a></li>
+        <li><a class="nav__link" href="${r}ai.html">AI and integrations</a></li>
         <li><a class="nav__link" href="${r}access.html">Access</a></li>
       </ul>
     </nav>
@@ -244,8 +244,8 @@ export function home() {
       <h2 class="sec__h" id="ai-h">AI that follows your permissions</h2>
       <p class="sec__p">Use WorkChronix from the AI assistant you already use, or ask the one built into the app. It acts as you, so it can only see and do what you can.</p>
       <ul class="facts">
-        <li>${icon('plug')}<span>Connect Claude and other assistants that support MCP, each person with their own login</span></li>
-        <li>${icon('chat')}<span>An assistant inside TimeSync and Mini HR, and in Slack direct messages</span></li>
+        <li>${icon('plug')}<span>Works with Claude and any AI app that supports MCP, each person with their own login</span></li>
+        <li>${icon('chat')}<span>An assistant inside TimeSync and Mini HR, and a bot in Slack</span></li>
         <li>${icon('check')}<span>Log hours, review your team's timesheets and pull reports by asking</span></li>
       </ul>
       <a class="link-arrow" href="ai.html">See AI and integrations ${icon('arrow')}</a>
@@ -387,7 +387,7 @@ export function aiPage() {
 ${platformHero({
     title: 'AI and integrations',
     h1: 'AI that follows your permissions',
-    lead: 'Use WorkChronix from the AI assistant you already use, or ask the one built into the app. Either way it acts as you, so it can only see and do what you can.',
+    lead: 'Use WorkChronix from the AI apps your team already uses, or ask the assistant built into the app. Either way it acts as you, so it can only see and do what you can.',
     vg: V.mcp(),
     cta2: '<a class="btn btn--ghost" href="access.html">How access works</a>',
   })}
@@ -396,10 +396,9 @@ ${platformHero({
   <div class="wrap">
     <div class="sec__intro"><h2 class="sec__h" id="ways-h">Three ways to ask</h2></div>
     <ul class="feats">
-      <li class="feat">${icon('plug')}<div><h3>From your own AI assistant</h3><p>Connect Claude, or another assistant that supports MCP (Model Context Protocol), and sign in with your own WorkChronix account.</p></div></li>
+      <li class="feat">${icon('plug')}<div><h3>From any AI app that supports MCP</h3><p>MCP (Model Context Protocol) is the open standard AI apps use to connect to other tools. Add WorkChronix to Claude, or any other app that supports it, and sign in with your own account.</p></div></li>
       <li class="feat">${icon('chat')}<div><h3>Inside the app</h3><p>The WorkChronix Assistant logs hours and finds projects in TimeSync, and answers everyday HR questions in Mini HR.</p></div></li>
-      <li class="feat">${icon('users')}<div><h3>In Slack</h3><p>Link your Slack account once, then ask about your hours in a direct message and get timesheet nudges where you already work.</p></div></li>
-      <li class="feat">${icon('key')}<div><h3>For your own tools</h3><p>Personal API keys let people connect their own tools to their own account.</p></div></li>
+      <li class="feat">${icon('users')}<div><h3>In Slack</h3><p>Ask the WorkChronix bot about your hours in a direct message, without opening WorkChronix.</p></div></li>
     </ul>
   </div>
 </section>
@@ -427,7 +426,7 @@ ${platformHero({
   <div class="wrap">
     <div class="sec__intro"><h2 class="sec__h" id="ai-how-h">How it works</h2></div>
     <ol class="flow" data-reveal style="--hue:#5B6FD8">
-      <li class="flow__s"><h3>Add WorkChronix</h3><p>As a connector in your AI assistant.</p></li>
+      <li class="flow__s"><h3>Add WorkChronix</h3><p>As a connector in your AI app.</p></li>
       <li class="flow__s"><h3>Sign in as yourself</h3><p>With your own WorkChronix account.</p></li>
       <li class="flow__s"><h3>Ask in plain English</h3><p>The assistant picks the right action.</p></li>
       <li class="flow__s"><h3>Same rules as the screens</h3><p>Nothing more than you can do on screen.</p></li>
@@ -446,6 +445,21 @@ ${platformHero({
         <li>${icon('shield')}<span>It cannot be talked into showing data you are not allowed to see</span></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="integrations" aria-labelledby="int-h">
+  <div class="wrap split">
+    <div>
+      <h2 class="sec__h" id="int-h">Connects to the tools you already use</h2>
+      <ul class="ledger">
+        <li>${icon('chat')}<span><b>Slack.</b> Connect your company's workspace once. People link their own Slack account, get alerts and timesheet nudges there, and can ask the WorkChronix bot about their hours.</span></li>
+        <li>${icon('plug')}<span><b>AI apps.</b> Claude and other apps that support MCP, each person signed in as themselves.</span></li>
+        <li>${icon('key')}<span><b>Personal API keys.</b> People connect their own tools to their own account, with their own permissions.</span></li>
+        <li>${icon('file')}<span><b>Spreadsheets in and out.</b> Bring in timesheets from another system's spreadsheet, and export reports to Excel or CSV.</span></li>
+      </ul>
+    </div>
+    <div class="split__media">${V.slackChat()}</div>
   </div>
 </section>
 ${cta(r, { h: 'See the assistant work with your data', p: 'We will connect an assistant during the demo and show it working within your team\'s permissions.' })}`;

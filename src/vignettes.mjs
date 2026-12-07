@@ -368,6 +368,22 @@ export function mcp() {
   });
 }
 
+// ---------------------------------------------------------------- Slack (a generic chat app, not Slack's own look)
+export function slackChat() {
+  return frame({
+    cls: 'vg--sl', hue: '#5B6FD8', ico: 'chat', title: 'Direct message', sub: 'WorkChronix bot', me: 'NF',
+    label: 'a chat app where the WorkChronix bot reminds Nadia about hours left to log, then answers how many hours she logged on a project this month',
+    timing: 'data-tick="800" data-gaps="2:1200,3:900,5:1200" data-hold="3600"',
+    body: `
+    <div class="msgs">
+      <div class="msg msg--bot" data-seq="1"><b class="msg__from">WorkChronix</b>Week 49 is due on Friday. You have 8.0 h left to log.</div>
+      <p class="msg msg--me" data-seq="2">How many hours have I logged on Northwind this month?</p>
+      <p class="msg msg--typing" data-seq="3" data-seq-off="4"><i></i><i></i><i></i></p>
+      <div class="msg msg--bot" data-seq="4"><b class="msg__from">WorkChronix</b>24.0 h on Northwind portal so far in December.</div>
+    </div>`,
+  });
+}
+
 // ---------------------------------------------------------------- Settings > Access
 export function access() {
   const perm = (label, scope, on, extra = '') => `
@@ -477,4 +493,4 @@ export function waiting() {
   </ul>`;
 }
 
-export const VIGNETTES = { timesheet, leave, expense, approvals, close, profile, project, review, hiring, helpdesk, chat, mcp, access };
+export const VIGNETTES = { timesheet, leave, expense, approvals, close, profile, project, review, hiring, helpdesk, chat, mcp, access, slackChat };

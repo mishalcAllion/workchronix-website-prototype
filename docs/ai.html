@@ -33,7 +33,7 @@
         </li>
         <li><a class="nav__link" href="index.html#week">How it works</a></li>
         <li><a class="nav__link" href="index.html#roles">Who it is for</a></li>
-        <li><a class="nav__link" href="ai.html">AI</a></li>
+        <li><a class="nav__link" href="ai.html">AI and integrations</a></li>
         <li><a class="nav__link" href="access.html">Access</a></li>
       </ul>
     </nav>
@@ -62,7 +62,7 @@
     <div class="mhero__grid">
       <div class="mhero__copy">
         <h1 class="mhero__h" id="p-h">AI that follows your permissions</h1>
-        <p class="hero__lead">Use WorkChronix from the AI assistant you already use, or ask the one built into the app. Either way it acts as you, so it can only see and do what you can.</p>
+        <p class="hero__lead">Use WorkChronix from the AI apps your team already uses, or ask the assistant built into the app. Either way it acts as you, so it can only see and do what you can.</p>
         <div class="btn-row"><a class="btn btn--hi" href="demo.html">Book a demo</a><a class="btn btn--ghost" href="access.html">How access works</a></div>
       </div>
       <div class="mhero__stage">
@@ -93,10 +93,9 @@
   <div class="wrap">
     <div class="sec__intro"><h2 class="sec__h" id="ways-h">Three ways to ask</h2></div>
     <ul class="feats">
-      <li class="feat"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plug"/></svg><div><h3>From your own AI assistant</h3><p>Connect Claude, or another assistant that supports MCP (Model Context Protocol), and sign in with your own WorkChronix account.</p></div></li>
+      <li class="feat"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plug"/></svg><div><h3>From any AI app that supports MCP</h3><p>MCP (Model Context Protocol) is the open standard AI apps use to connect to other tools. Add WorkChronix to Claude, or any other app that supports it, and sign in with your own account.</p></div></li>
       <li class="feat"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><div><h3>Inside the app</h3><p>The WorkChronix Assistant logs hours and finds projects in TimeSync, and answers everyday HR questions in Mini HR.</p></div></li>
-      <li class="feat"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-users"/></svg><div><h3>In Slack</h3><p>Link your Slack account once, then ask about your hours in a direct message and get timesheet nudges where you already work.</p></div></li>
-      <li class="feat"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-key"/></svg><div><h3>For your own tools</h3><p>Personal API keys let people connect their own tools to their own account.</p></div></li>
+      <li class="feat"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-users"/></svg><div><h3>In Slack</h3><p>Ask the WorkChronix bot about your hours in a direct message, without opening WorkChronix.</p></div></li>
     </ul>
   </div>
 </section>
@@ -124,7 +123,7 @@
   <div class="wrap">
     <div class="sec__intro"><h2 class="sec__h" id="ai-how-h">How it works</h2></div>
     <ol class="flow" data-reveal style="--hue:#5B6FD8">
-      <li class="flow__s"><h3>Add WorkChronix</h3><p>As a connector in your AI assistant.</p></li>
+      <li class="flow__s"><h3>Add WorkChronix</h3><p>As a connector in your AI app.</p></li>
       <li class="flow__s"><h3>Sign in as yourself</h3><p>With your own WorkChronix account.</p></li>
       <li class="flow__s"><h3>Ask in plain English</h3><p>The assistant picks the right action.</p></li>
       <li class="flow__s"><h3>Same rules as the screens</h3><p>Nothing more than you can do on screen.</p></li>
@@ -160,6 +159,35 @@
         <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>It cannot be talked into showing data you are not allowed to see</span></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="integrations" aria-labelledby="int-h">
+  <div class="wrap split">
+    <div>
+      <h2 class="sec__h" id="int-h">Connects to the tools you already use</h2>
+      <ul class="ledger">
+        <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><span><b>Slack.</b> Connect your company's workspace once. People link their own Slack account, get alerts and timesheet nudges there, and can ask the WorkChronix bot about their hours.</span></li>
+        <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plug"/></svg><span><b>AI apps.</b> Claude and other apps that support MCP, each person signed in as themselves.</span></li>
+        <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-key"/></svg><span><b>Personal API keys.</b> People connect their own tools to their own account, with their own permissions.</span></li>
+        <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-file"/></svg><span><b>Spreadsheets in and out.</b> Bring in timesheets from another system's spreadsheet, and export reports to Excel or CSV.</span></li>
+      </ul>
+    </div>
+    <div class="split__media">
+<div class="vg vg--sl" data-vg data-tick="800" data-gaps="2:1200,3:900,5:1200" data-hold="3600" role="img" aria-label="Illustration, made-up data: a chat app where the WorkChronix bot reminds Nadia about hours left to log, then answers how many hours she logged on a project this month">
+  <div class="vg__bar">
+    <span class="vg__app" style="--hue:#5B6FD8"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></span>
+    <b class="vg__title">Direct message</b><span class="vg__sub">WorkChronix bot</span>
+    <span class="vg__me">NF</span>
+  </div>
+  <div class="vg__body">
+    <div class="msgs">
+      <div class="msg msg--bot" data-seq="1"><b class="msg__from">WorkChronix</b>Week 49 is due on Friday. You have 8.0 h left to log.</div>
+      <p class="msg msg--me" data-seq="2">How many hours have I logged on Northwind this month?</p>
+      <p class="msg msg--typing" data-seq="3" data-seq-off="4"><i></i><i></i><i></i></p>
+      <div class="msg msg--bot" data-seq="4"><b class="msg__from">WorkChronix</b>24.0 h on Northwind portal so far in December.</div>
+    </div></div>
+</div></div>
   </div>
 </section>
 
