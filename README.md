@@ -1,6 +1,6 @@
 # WorkChronix website prototype
 
-A clickable prototype of the WorkChronix marketing website: home page, a modules overview, one page per module, sign in, and book a demo.
+A clickable prototype of the WorkChronix marketing website: home page, a modules overview, one page per module, AI and integrations, access and security, sign in, and book a demo.
 
 **This is a prototype.**
 
@@ -16,6 +16,8 @@ A clickable prototype of the WorkChronix marketing website: home page, a modules
 | Home | `docs/index.html` |
 | All modules | `docs/modules/index.html` |
 | One page per module (TimeSync, Leave Management, Expenses & Claims, Mini HR, Projects & Profitability, Performance, TalentSync, IT Helpdesk) | `docs/modules/<module>.html` |
+| AI and integrations | `docs/ai.html` |
+| Access and security | `docs/access.html` |
 | Sign in | `docs/sign-in.html` |
 | Book a demo | `docs/demo.html` |
 
