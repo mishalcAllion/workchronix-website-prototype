@@ -455,6 +455,8 @@ ${platformHero({
       <h2 class="sec__h" id="int-h">Connects to the tools you already use</h2>
       <ul class="ledger">
         <li>${icon('chat')}<span><b>Slack.</b> Connect your company's workspace once. People link their own Slack account, get alerts and timesheet nudges there, and can ask the WorkChronix bot about their hours.</span></li>
+        <li>${icon('lock')}<span><b>Microsoft sign-in.</b> People sign in with their Microsoft work or school account.</span></li>
+        <li>${icon('calendar')}<span><b>Microsoft Teams and Outlook.</b> TalentSync books interviews as Teams meetings, and Outlook sends the invites.</span></li>
         <li>${icon('users')}<span><b>LinkedIn.</b> Connect a recruiter's LinkedIn account to TalentSync.</span></li>
         <li>${icon('plug')}<span><b>AI apps.</b> Claude and other apps that support MCP, each person signed in as themselves.</span></li>
         <li>${icon('key')}<span><b>Personal API keys.</b> People connect their own tools to their own account, with their own permissions.</span></li>
@@ -561,6 +563,12 @@ export function signIn() {
         <button class="btn btn--pri btn--block" type="submit">Sign in</button>
         <p class="form__msg" role="status" aria-live="polite"></p>
       </form>
+      <div class="or"><span>or</span></div>
+      <div class="sso">
+        <button class="ms-btn" type="button" data-proto-sso><svg class="ms-btn__logo" viewBox="0 0 21 21" aria-hidden="true" focusable="false"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg><span>Sign in with Microsoft</span></button>
+        <p class="sso__hint">Use your work or school account.</p>
+        <p class="form__msg" role="status" aria-live="polite"></p>
+      </div>
       <p class="auth__alt">New to WorkChronix? <a href="demo.html">Book a demo</a></p>
     </div>
   </section>

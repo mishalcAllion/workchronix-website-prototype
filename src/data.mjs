@@ -222,7 +222,7 @@ export const MODULES = [
     vignette: 'hiring',
     features: [
       ['search', 'Ranked candidates', 'AI helps rank candidates against the role, so reviewers start with the strongest fits.'],
-      ['calendar', 'Interviews', 'Run interviews and keep the panel notes with the candidate.'],
+      ['calendar', 'Microsoft Teams interviews', 'Book interviews as Microsoft Teams meetings, with the invites sent from Microsoft Outlook. Feedback stays with the candidate.'],
       ['check', 'Decide together', 'Bring scores and notes together and make the call as a team.'],
       ['key', 'Same sign-in', 'Hiring teams sign in with their WorkChronix account.'],
       ['plug', 'LinkedIn integration', "Connect a recruiter's LinkedIn account to TalentSync."],

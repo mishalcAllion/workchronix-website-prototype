@@ -249,6 +249,10 @@
     const msg = $('.form__msg', a.closest('form'));
     if (msg) msg.textContent = 'In the real product, this sends a link to reset your password. The prototype does not send anything.';
   }));
+  $$('[data-proto-sso]').forEach((b) => b.addEventListener('click', () => {
+    const msg = $('.form__msg', b.closest('.sso'));
+    if (msg) msg.textContent = 'In the real product, this opens the Microsoft sign-in page. The prototype does not connect to anything.';
+  }));
   const problem = (input) => {
     if (!input.required) return '';
     const v = input.value.trim();
