@@ -292,6 +292,7 @@ input, select, textarea, button { font: inherit; }
 .feat > .i { width: 24px; height: 24px; margin-top: 2px; color: var(--blue); }
 .feat h3 { font-size: 19px; }
 .feat p { color: var(--muted); margin-top: 6px; }
+.feat--wide { grid-column: 1 / -1; }
 
 .flow { list-style: none; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
 .flow::before, .flow::after { content: ""; position: absolute; left: 7px; right: 7px; top: 7px; height: 2px; border-radius: 2px; background: var(--line-2); }

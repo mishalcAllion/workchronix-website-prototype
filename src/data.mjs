@@ -225,6 +225,7 @@ export const MODULES = [
       ['calendar', 'Interviews', 'Run interviews and keep the panel notes with the candidate.'],
       ['check', 'Decide together', 'Bring scores and notes together and make the call as a team.'],
       ['key', 'Same sign-in', 'Hiring teams sign in with their WorkChronix account.'],
+      ['plug', 'LinkedIn integration', "Connect a recruiter's LinkedIn account to TalentSync."],
     ],
     flow: [
       ['Open a role', 'Describe what good looks like.'],

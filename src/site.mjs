@@ -308,7 +308,8 @@ export function modulePage(m) {
   const r = '../';
   const vg = V.VIGNETTES[m.vignette]();
   const isSoon = m.status === 'soon';
-  const feats = m.features.map(([ic, h, p]) => `<li class="feat">${icon(ic)}<div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+  // An odd last feature spans both columns, so the grid never ends on half a row.
+  const feats = m.features.map(([ic, h, p], k, all) => `<li class="feat${all.length % 2 && k === all.length - 1 ? ' feat--wide' : ''}">${icon(ic)}<div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
   const flow = m.flow.map(([h, p]) => `<li class="flow__s"><h3>${h}</h3><p>${p}</p></li>`).join('');
   const whos = m.roles.map(([h, p]) => `<li class="who"><h3>${h}</h3><p>${p}</p></li>`).join('');
   const related = m.related.map((s, k) => appTile(r, bySlug[s], k)).join('');
@@ -454,6 +455,7 @@ ${platformHero({
       <h2 class="sec__h" id="int-h">Connects to the tools you already use</h2>
       <ul class="ledger">
         <li>${icon('chat')}<span><b>Slack.</b> Connect your company's workspace once. People link their own Slack account, get alerts and timesheet nudges there, and can ask the WorkChronix bot about their hours.</span></li>
+        <li>${icon('users')}<span><b>LinkedIn.</b> Connect a recruiter's LinkedIn account to TalentSync.</span></li>
         <li>${icon('plug')}<span><b>AI apps.</b> Claude and other apps that support MCP, each person signed in as themselves.</span></li>
         <li>${icon('key')}<span><b>Personal API keys.</b> People connect their own tools to their own account, with their own permissions.</span></li>
         <li>${icon('file')}<span><b>Spreadsheets in and out.</b> Bring in timesheets from another system's spreadsheet, and export reports to Excel or CSV.</span></li>
